@@ -1,0 +1,20 @@
+{
+  "name": "88api-canvas",
+  "interface": {
+    "displayName": "88API Canvas"
+  },
+  "plugins": [
+    {
+      "name": "88api-canvas",
+      "source": {
+        "source": "local",
+        "path": "./plugins/88api-canvas"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
