@@ -1,7 +1,7 @@
 {
   "name": "88api-canvas",
   "interface": {
-    "displayName": "88API Canvas"
+    "displayName": "88API-Canvas"
   },
   "plugins": [
     {

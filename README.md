@@ -1,4 +1,4 @@
-# 88API Canvas Codex Plugin
+# 88API-Canvas Codex Plugin
 
 让 Codex 打开并操作 [88API 画布](https://img-pro.88api.ai/)。插件固定打开 88API 站点，底层通过仅监听本机的 Canvas Agent 与 Codex 通信。
 
