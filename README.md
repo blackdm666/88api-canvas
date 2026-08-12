@@ -56,6 +56,7 @@ codex mcp remove 88api-canvas
 - Canvas Agent 固定为 `@basketikun/canvas-agent@0.6.0`，避免上游 `latest` 变化造成协议漂移。
 - 插件和手动配置使用同一个 MCP Server 名称 `88api-canvas`，避免与上游 Infinite Canvas 插件冲突。
 - `Connect token` 是本地 Agent 临时连接凭证，不是 88API Token。
+- `v0.1.5` 起，本地 Agent 地址和连接凭证通过 URL `#` 片段交给画布，避免含 `127.0.0.1` 的查询参数触发站点 WAF；画布读取后会立即清除连接参数。
 - 浏览器、Codex 和 Canvas Agent 必须运行在同一台电脑。
 
 ## 目录

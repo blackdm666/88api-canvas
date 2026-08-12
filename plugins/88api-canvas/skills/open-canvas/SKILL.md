@@ -20,7 +20,7 @@ npx -y @basketikun/canvas-agent@0.6.0
 3. 在 Codex 右侧浏览器打开：
 
 ```text
-https://img-pro.88api.ai/canvas?mode=new&agentUrl=<Local URL>&agentToken=<Connect token>
+https://img-pro.88api.ai/canvas?mode=new#agentUrl=<URL-encoded Local URL>&agentToken=<URL-encoded Connect token>
 ```
 
 ## 本地版
@@ -42,8 +42,10 @@ npx -y @basketikun/canvas-agent@0.6.0
 3. 从启动输出取得 `Local URL` 和 `Connect token`，在 Codex 右侧浏览器打开：
 
 ```text
-<Vite Local 地址>/canvas?mode=new&agentUrl=<Local URL>&agentToken=<Connect token>
+<Vite Local 地址>/canvas?mode=new#agentUrl=<URL-encoded Local URL>&agentToken=<URL-encoded Connect token>
 ```
+
+连接参数必须放在 URL 的 `#` 片段中，并分别进行 URL 编码。片段只交给浏览器中的画布读取，不会作为 HTTP 请求参数发送到站点，因此不会因本地 `127.0.0.1` 地址触发站点 WAF。画布读取连接信息后会立即从地址栏清除这些参数。
 
 ## MCP 与连接地址
 
