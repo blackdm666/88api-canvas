@@ -22,6 +22,20 @@ codex plugin marketplace upgrade 88api-canvas
 codex plugin add 88api-canvas@88api-canvas
 ```
 
+`v0.1.4` 起，插件内 MCP Server 名称统一为 `88api-canvas`。如果你曾经手动添加旧名称，并且 `codex mcp list` 中仍能看到 `infinite-canvas`，升级后执行一次：
+
+```bash
+codex mcp remove infinite-canvas
+```
+
+## 手动添加 MCP
+
+不安装插件、只需要让 Codex 直接调用画布工具时，使用统一后的 MCP 名称：
+
+```bash
+codex mcp add 88api-canvas -- npx -y @basketikun/canvas-agent@0.6.0 mcp
+```
+
 ## 卸载
 
 ```bash
@@ -29,11 +43,18 @@ codex plugin remove 88api-canvas
 codex plugin marketplace remove 88api-canvas
 ```
 
+如果安装方式是上面的手动 MCP，则运行：
+
+```bash
+codex mcp remove 88api-canvas
+```
+
 ## 工作方式
 
 - 网页入口固定为 `https://img-pro.88api.ai/`。
 - 本地通信使用 `127.0.0.1:17371`，生成请求不会转发到 `canvas.best`。
 - Canvas Agent 固定为 `@basketikun/canvas-agent@0.6.0`，避免上游 `latest` 变化造成协议漂移。
+- 插件和手动配置使用同一个 MCP Server 名称 `88api-canvas`，避免与上游 Infinite Canvas 插件冲突。
 - `Connect token` 是本地 Agent 临时连接凭证，不是 88API Token。
 - 浏览器、Codex 和 Canvas Agent 必须运行在同一台电脑。
 

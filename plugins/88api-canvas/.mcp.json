@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "infinite-canvas": {
+    "88api-canvas": {
       "command": "npx",
       "args": ["-y", "@basketikun/canvas-agent@0.6.0", "mcp"],
       "startup_timeout_sec": 20,
