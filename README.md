@@ -71,24 +71,25 @@ codex mcp remove 88api-canvas
 
 ## 连不上时
 
-先在浏览器打开 `http://127.0.0.1:17371/health`，看本地 Canvas Agent 是否在运行。
+画布右侧的 Agent 面板会写明没连上的原因。也可以在浏览器打开 `http://127.0.0.1:17371/health`，看本地 Canvas Agent 是否在运行。
 
 | 现象 | 原因 | 处理 |
 | --- | --- | --- |
-| `/health` 打不开，或 Codex 报 `fetch failed` | 本地 Canvas Agent 没有运行 | 在终端运行 `npx -y @basketikun/canvas-agent@0.6.0` 并保持窗口开着，再让 Codex 重新打开画布 |
-| `/health` 正常，画布显示「Codex 未连接」或「连接失败，请检查地址和 token」 | 多半是浏览器没有允许网页访问本机 | 点地址栏左侧的网站设置，把「访问此设备上的其他应用和服务」改成允许，再让 Codex 重新打开画布 |
+| `/health` 打不开、Codex 报 `fetch failed`，或画布提示「本地 Agent 没有在运行」 | 本地 Canvas Agent 没有运行 | 在终端运行 `npx -y @basketikun/canvas-agent@0.6.0` 并保持窗口开着，再让 Codex 重新打开画布 |
+| 画布显示「Codex 待浏览器授权」，或提示浏览器拒绝了、还没有允许访问你电脑上的 Agent | 浏览器没有允许网页访问本机 | 点浏览器提示里的「允许」；没有提示就点地址栏左侧的网站设置，把「访问此设备上的其他应用和服务」改成允许，再点「连接」 |
+| 画布提示「连接 Token 没填或不对」 | 页面里的 token 不是当前 Agent 的 | 让 Codex 重新打开画布；手动连接的，填终端里显示的 `Connect token` |
 | Codex 里没有画布工具，或启动时报 `Could not read package.json`、`Cannot find module` | 第一次下载没完成就被中断，npx 留下了残缺的安装（`v0.1.5` 及更早版本只等 20 秒，容易出现） | 更新插件，运行下面的命令清理后，重启 Codex 或新建任务 |
 
-清理残缺的安装（只删除 npx 的临时安装，不影响其他软件）：
+清理残缺的安装（先退出 Codex；只删除 `@basketikun/canvas-agent@0.6.0` 这一份，不影响其他用 npx 运行的工具）：
 
 ```powershell
 # Windows PowerShell
-Remove-Item -Recurse -Force "$(npm config get cache)\_npx"
+Remove-Item -Recurse -Force "$(npm config get cache)\_npx\9a1dd9a4da0bffe2"
 ```
 
 ```bash
 # macOS / Linux
-rm -rf "$(npm config get cache)/_npx"
+rm -rf "$(npm config get cache)/_npx/9a1dd9a4da0bffe2"
 ```
 
 需要手动填写时，画布右侧 Agent 面板里的 `Local URL` 和 `Connect token` 来自本地 Canvas Agent 的启动输出，不是画布页面生成的，也不是 88API Token。

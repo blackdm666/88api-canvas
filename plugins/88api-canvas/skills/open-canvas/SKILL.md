@@ -40,9 +40,11 @@ https://img-pro.88api.net/canvas?mode=new#agentUrl=<URL-encoded Local URL>&agent
 | 现象 | 原因 | 处理 |
 | --- | --- | --- |
 | 画布工具返回 `fetch failed` | 本地 Canvas Agent 没有运行，或已经退出 | 按第 2 步在沙箱外重新启动，`/health` 正常后再试 |
-| 画布工具返回 `当前没有已连接画布` | Agent 正常，网页没有连上 | 按下一行检查浏览器授权，再重新打开第 4 步的链接 |
-| 页面显示「Codex 未连接」或「连接失败，请检查地址和 token」，但 `/health` 正常 | 多半是浏览器没有允许网页访问本机 | 让用户在地址栏左侧的网站设置里，把「访问此设备上的其他应用和服务」改成允许，再重新打开链接；以前允许过 `img-pro.88api.ai` 的，换成 `img-pro.88api.net` 后要重新允许一次 |
-| 没有 `canvas_*` 工具，或启动时报 `Could not read package.json`、`Cannot find module` | 第一次下载没完成就被中断，npx 留下了残缺的安装，有时不会自己修复 | 删除 npm 缓存目录（`npm config get cache`）下的 `_npx` 文件夹，重新执行第 2 步，成功后重启 Codex 或新建任务 |
+| 画布工具返回 `当前没有已连接画布` | Agent 正常，网页没有连上 | 看页面 Agent 面板写的原因，按下面三行处理；页面没打开就重新打开第 4 步的链接 |
+| 页面显示「Codex 待浏览器授权」，或面板写「浏览器拒绝了本页访问你电脑上的 Agent」「浏览器还没有允许本页访问你电脑上的 Agent」 | 浏览器没有允许网页访问本机 | 让用户点浏览器提示里的「允许」；没有提示就在地址栏左侧的网站设置里，把「访问此设备上的其他应用和服务」改成允许，再点「连接」。以前允许过 `img-pro.88api.ai` 的，换成 `img-pro.88api.net` 后要重新允许一次 |
+| 面板写「本地 Agent 没有在运行」 | Agent 没有运行，或页面里的地址和 `Local URL` 不一致 | `/health` 不正常就按第 2 步重新启动；正常就按第 3 步取得地址，重新打开第 4 步的链接 |
+| 面板写「连接 Token 没填或不对」 | 页面里的 token 不是当前 Agent 的 | 按第 3 步重新取得，再打开第 4 步的链接，不要让用户手动填写 |
+| 没有 `canvas_*` 工具，或启动时报 `Could not read package.json`、`Cannot find module` | 第一次下载没完成就被中断，npx 留下了残缺的安装，有时不会自己修复 | 只删除 npm 缓存目录（`npm config get cache`）下的 `_npx/9a1dd9a4da0bffe2`（`@basketikun/canvas-agent@0.6.0` 的安装目录），`_npx` 里的其他目录是别的工具在用，不要动；然后重新执行第 2 步，成功后重启 Codex 或新建任务 |
 
 不要改用 `img-pro.88api.ai`：这个域名在中国大陆打不开。
 

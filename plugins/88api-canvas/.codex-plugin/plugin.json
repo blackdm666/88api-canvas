@@ -1,6 +1,6 @@
 {
   "name": "88api-canvas",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "description": "连接并操作当前 88API 画布，支持节点读取、流程编排与内容生成。",
   "author": {
     "name": "88API",
