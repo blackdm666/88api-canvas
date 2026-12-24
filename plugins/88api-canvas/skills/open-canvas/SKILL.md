@@ -9,19 +9,42 @@ description: 打开 88API 在线或本地画布，并自动连接本地 Canvas A
 
 ## 在线版
 
-1. 启动本地 Canvas Agent 并保持运行：
+1. 先访问 `http://127.0.0.1:17371/health`。返回 `{"ok":true,...}` 说明本地 Canvas Agent 已在运行，跳到第 3 步，不要重复启动。
+
+2. 没有在运行时，启动它并一直保持运行（用后台或长时间运行的终端，打开画布后也不要结束这个进程）：
 
 ```bash
 npx -y @basketikun/canvas-agent@0.6.0
 ```
 
-2. 从启动输出取得 `Local URL` 和 `Connect token`。
+   - 这条命令要在沙箱外运行，需要时先向用户申请权限：它要联网下载 npm 包、写入用户目录下的 `.infinite-canvas`，在默认沙箱里会报 `ENOTCACHED` 或 `EPERM` 后退出。
+   - 第一次运行要下载约 200 MB，网络慢时要几分钟。先告诉用户正在下载，不要当成卡死而中断。
+   - 看到 `Local URL` 不代表启动成功（端口被占用时也会打印），以第 1 步的 `/health` 返回 `"ok":true` 为准。
 
-3. 在 Codex 右侧浏览器打开：
+3. 取得 `Local URL` 和 `Connect token`：启动输出里有；Agent 本来就在运行时，读用户目录下 `.infinite-canvas/canvas-agent.json` 的 `url` 和 `token`。
+
+4. 在 Codex 右侧浏览器打开：
 
 ```text
-https://img-pro.88api.ai/canvas?mode=new#agentUrl=<URL-encoded Local URL>&agentToken=<URL-encoded Connect token>
+https://img-pro.88api.net/canvas?mode=new#agentUrl=<URL-encoded Local URL>&agentToken=<URL-encoded Connect token>
 ```
+
+5. 打开后立刻提醒用户：浏览器会询问是否允许 `img-pro.88api.net`「访问此设备上的其他应用和服务」（英文界面是 `Access other apps and services on this device`），要点**允许**。没点或点了不允许，画布就连不上本机 Agent。
+
+6. 调用 `canvas_get_state` 确认已经连上，页面顶部同时显示「Codex 已连接」。没连上按下面排查，不要只报告“连接失败”。
+
+### 连接失败时
+
+先看 `/health`，再对照现象处理：
+
+| 现象 | 原因 | 处理 |
+| --- | --- | --- |
+| 画布工具返回 `fetch failed` | 本地 Canvas Agent 没有运行，或已经退出 | 按第 2 步在沙箱外重新启动，`/health` 正常后再试 |
+| 画布工具返回 `当前没有已连接画布` | Agent 正常，网页没有连上 | 按下一行检查浏览器授权，再重新打开第 4 步的链接 |
+| 页面显示「Codex 未连接」或「连接失败，请检查地址和 token」，但 `/health` 正常 | 多半是浏览器没有允许网页访问本机 | 让用户在地址栏左侧的网站设置里，把「访问此设备上的其他应用和服务」改成允许，再重新打开链接；以前允许过 `img-pro.88api.ai` 的，换成 `img-pro.88api.net` 后要重新允许一次 |
+| 没有 `canvas_*` 工具，或启动时报 `Could not read package.json`、`Cannot find module` | 第一次下载没完成就被中断，npx 留下了残缺的安装，有时不会自己修复 | 删除 npm 缓存目录（`npm config get cache`）下的 `_npx` 文件夹，重新执行第 2 步，成功后重启 Codex 或新建任务 |
+
+不要改用 `img-pro.88api.ai`：这个域名在中国大陆打不开。
 
 ## 本地版
 
@@ -45,7 +68,7 @@ npx -y @basketikun/canvas-agent@0.6.0
 <Vite Local 地址>/canvas?mode=new#agentUrl=<URL-encoded Local URL>&agentToken=<URL-encoded Connect token>
 ```
 
-连接参数必须放在 URL 的 `#` 片段中，并分别进行 URL 编码。片段只交给浏览器中的画布读取，不会作为 HTTP 请求参数发送到站点，因此不会因本地 `127.0.0.1` 地址触发站点 WAF。画布读取连接信息后会立即从地址栏清除这些参数。
+连接参数必须放在 URL 的 `#` 片段中，并分别进行 URL 编码。片段只交给浏览器中的画布读取，不会作为 HTTP 请求参数发送到站点，因此不会因本地 `127.0.0.1` 地址触发站点 WAF。
 
 ## MCP 与连接地址
 
