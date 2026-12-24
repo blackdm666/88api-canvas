@@ -1,12 +1,12 @@
 {
   "name": "88api-canvas",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "连接并操作当前 88API 画布，支持节点读取、流程编排与内容生成。",
   "author": {
     "name": "88API",
-    "url": "https://img-pro.88api.ai/"
+    "url": "https://img-pro.88api.net/"
   },
-  "homepage": "https://img-pro.88api.ai/",
+  "homepage": "https://img-pro.88api.net/",
   "repository": "https://github.com/blackdm666/88api-canvas",
   "license": "MIT",
   "keywords": ["88api", "infinite-canvas", "canvas", "mcp", "agent"],
@@ -15,11 +15,11 @@
   "interface": {
     "displayName": "88API-Canvas",
     "shortDescription": "让画布工具与 Codex 互联。",
-    "longDescription": "连接 88API 画布工具（https://img-pro.88api.ai），让 Codex 读取和创建节点、连接生成流程，并在网页确认后触发内容生成。适合提示词编排、素材整理和多步骤创作。",
+    "longDescription": "连接 88API 画布工具（https://img-pro.88api.net），让 Codex 读取和创建节点、连接生成流程，并在网页确认后触发内容生成。适合提示词编排、素材整理和多步骤创作。",
     "developerName": "88API",
     "category": "Productivity",
     "capabilities": ["Canvas", "MCP", "Creative Workflow"],
-    "websiteURL": "https://img-pro.88api.ai/",
+    "websiteURL": "https://img-pro.88api.net/",
     "defaultPrompt": [
       "打开 88API 画布",
       "读取当前画布并总结节点结构",
